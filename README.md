@@ -90,7 +90,7 @@ Rust toolchain (for `sbk` and the Rust viewer), GTK 4.14+ and libadwaita 1.5+ de
 
 1. **Host untouched.** Today step 2 may edit the host to meet the VM contract. Most edits are additive (for example a VM type beside a view). Moving side effects out of a view changes behaviour, so it happens only where the host's tests cover it or you accept a manual check. Every edit is listed in the final report. The goal is zero edits outside `storybook/`: the storybook imports the real host code and runs it with fakes for files, network, subprocesses and privileged (root / pkexec) operations.
 2. **Computed transitions.** Today the agent writes `flows.toml` and the gates check it. The goal is the missing third habit, an `update(state, message) -> (state, effects)` function obtained from the host's handlers. With it a tool explores the graph, `flows.toml` is generated, and `sbk paths` lists the shortest path to every state.
-3. **More hosts.** First-class Python, C and C++ (gtkmm) adapters, GTK3 as well as GTK4. The first external test target is [linuxmint/mintupdate](https://github.com/linuxmint/mintupdate) (Python, GTK3).
+3. **More hosts.** First-class Python, C and C++ (gtkmm) adapters, GTK3 as well as GTK4. The first external test target is [linuxmint/mintupdate](https://github.com/linuxmint/mintupdate) (Python, GTK3). Working notes from a Python GTK 4 app, captured another way: [experiments/python-capture](experiments/python-capture/README.md).
 
 ## License
 
