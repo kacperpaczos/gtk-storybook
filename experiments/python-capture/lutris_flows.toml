@@ -1,0 +1,54 @@
+roots = ["main/library"]
+
+[groups]
+main = "Main window"
+add = "Adding games"
+game = "Game"
+preferences = "Preferences"
+
+[screens]
+"main/library" = "Library"
+"main/menu" = "Main menu"
+"add/choose" = "Add games"
+"game/error" = "Launch error"
+"preferences/interface" = "Interface"
+"preferences/runners" = "Runners"
+"preferences/sources" = "Sources"
+
+[missing]
+"main/login" = ["Service login", "needs WebKitGTK 6.0"]
+
+[[edge]]
+from = "main/library"
+to = "main/menu"
+label = "Menu"
+
+[[edge]]
+from = "main/library"
+to = "add/choose"
+label = "+"
+
+[[edge]]
+from = "main/library"
+to = "game/error"
+label = "Play fails"
+
+[[edge]]
+from = "main/library"
+to = "main/login"
+label = "Connect a source"
+
+[[edge]]
+from = "main/menu"
+to = "preferences/interface"
+label = "Preferences"
+
+[[edge]]
+from = "preferences/interface"
+to = "preferences/runners"
+label = "Tab"
+
+[[edge]]
+from = "preferences/interface"
+to = "preferences/sources"
+label = "Tab"
